@@ -1,0 +1,404 @@
+/* ============================================================
+   Diagnóstico Confío Pagos — estilos
+   Archivo: css/estilos.css
+   Identidad del manual de marca: azul #0147BA, azul oscuro #00186E,
+   verde #8FE2AF, gris #414651, negro #191919.
+   Tipografía: Montserrat (Google Fonts) en toda la app.
+   ============================================================ */
+
+:root{
+  --azul:#0147BA;
+  --azul-oscuro:#00186E;
+  --verde:#8FE2AF;
+  --verde-oscuro:#1F8A55;
+  --gris:#414651;
+  --negro:#191919;
+  --rojo:#E5484D;
+
+  --fondo:#012482;          /* fondo plano de toda la app */
+  --contenedor:#011351;     /* tarjetas azul oscuro (datos y preguntas) */
+  --tarjeta:#ffffff;
+  --texto-tarjeta:var(--negro);
+  --texto-suave:#5d6270;
+  --borde:rgba(0,24,110,.12);
+  --opcion:#F2F5FB;
+  --opcion-hover:#E6ECF8;
+
+  --f-titulo:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --f-texto:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --tarjeta:#0B2378;
+    --texto-tarjeta:#F3F6FF;
+    --texto-suave:#B4BEDB;
+    --borde:rgba(255,255,255,.12);
+    --opcion:#122E8C;
+    --opcion-hover:#18389E;
+    --verde-oscuro:#8FE2AF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --tarjeta:#0B2378;
+  --texto-tarjeta:#F3F6FF;
+  --texto-suave:#B4BEDB;
+  --borde:rgba(255,255,255,.12);
+  --opcion:#122E8C;
+  --opcion-hover:#18389E;
+  --verde-oscuro:#8FE2AF;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box;}
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--fondo);}
+body{
+  height:100%;
+  margin:0;
+  font-family:var(--f-texto);
+  font-weight:300;
+  color:#fff;
+  background:var(--fondo);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;}
+/* Lo oculto con el atributo hidden se oculta siempre (p. ej. la caja "¿Cuál?"). */
+[hidden]{display:none !important;}
+button,input{font-family:inherit;}
+strong{font-weight:600;}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px;}
+
+#app{height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;}
+.pantalla{
+  scrollbar-width:none;
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;align-items:center;
+  padding:16px 20px 28px;
+  overflow-y:auto;overflow-x:hidden;
+}
+
+/* ---- Barra superior ---- */
+.barra{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;}
+/* Atrás a la izquierda (convención de iOS y Android) y logo a la derecha. */
+.barra .btn-circulo{order:-1;}
+.logo-barra{display:block;height:30px;width:auto;}
+.btn-circulo{
+  width:40px;height:40px;padding:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  border:1.5px solid rgba(255,255,255,.7);
+  background:rgba(255,255,255,.3);
+}
+.btn-circulo:hover{background:rgba(255,255,255,.4);}
+
+/* ---- Tipografía ---- */
+.titulo{margin:0;font-family:var(--f-titulo);font-weight:700;line-height:1.08;text-align:center;letter-spacing:-.01em;}
+.verde{color:var(--verde);}
+
+/* ---- Botones ---- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:12px 28px;border-radius:999px;border:none;
+  font-family:var(--f-titulo);font-weight:700;font-size:15px;letter-spacing:.01em;
+  text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .15s ease, transform .15s ease;
+}
+.btn:active{transform:scale(.98);}
+.btn--principal{background:var(--verde);color:var(--azul-oscuro);}
+.btn--principal:hover{background:#A6EBC0;}
+.btn--bloque{width:100%;}
+
+/* ---- Tarjeta blanca ---- */
+.tarjeta{
+  width:100%;
+  background:var(--tarjeta);color:var(--texto-tarjeta);
+  border-radius:22px;padding:20px 18px;
+  box-shadow:0 18px 40px rgba(0,10,50,.35);
+}
+.tarjeta :focus-visible{outline-color:var(--azul);}
+
+/* ============ Datos ============ */
+.grupo-centrado{width:100%;margin:auto 0;display:flex;flex-direction:column;align-items:center;}
+.logo-grande{display:block;width:150px;height:auto;margin-top:4px;}
+.personaje{display:block;width:auto;height:auto;}
+.personaje--datos{max-height:min(22vh,180px);margin-top:18px;}
+.titulo--datos{margin:16px 0 16px;font-size:22px;line-height:1.2;max-width:300px;}
+.formulario{display:flex;flex-direction:column;gap:2px;}
+.campo{display:flex;flex-direction:column;gap:5px;}
+.campo label{font-weight:600;font-size:12px;color:var(--texto-suave);}
+/* 16px en los campos: con menos, el iPhone hace zoom al escribir. */
+.campo input{
+  width:100%;height:44px;padding:0 14px;border-radius:12px;
+  border:1.5px solid var(--borde);background:var(--opcion);color:var(--texto-tarjeta);
+  font-size:16px;font-weight:400;
+}
+.campo input::placeholder{color:#9aa1b3;}
+.campo input:focus{outline:none;border-color:var(--azul);background:var(--tarjeta);}
+.campo input[aria-invalid="true"]{border-color:var(--rojo);}
+.error{min-height:14px;margin:0;font-size:11.5px;font-weight:500;color:var(--rojo);}
+.autoriza{display:flex;gap:10px;align-items:flex-start;margin-top:4px;font-size:12px;line-height:1.45;color:var(--texto-suave);cursor:pointer;}
+.autoriza input{flex-shrink:0;width:20px;height:20px;margin:1px 0 0;accent-color:var(--azul);}
+.autoriza a{color:var(--azul);font-weight:500;}
+.formulario .btn{margin-top:4px;}
+/* Formulario de datos: contenedor azul oscuro sin sombra y campos blancos
+   (igual en modo claro y oscuro). */
+.tarjeta.formulario{background:var(--contenedor);color:#fff;box-shadow:none;}
+.formulario .campo label{color:#fff;}
+.formulario .campo input{background:#fff;border-color:#fff;color:var(--negro);}
+.formulario .campo input:focus{background:#fff;border-color:var(--verde);}
+.formulario .campo input[aria-invalid="true"]{border-color:var(--rojo);}
+.formulario .autoriza{color:rgba(255,255,255,.85);}
+.formulario .autoriza input{accent-color:var(--verde);}
+.formulario .autoriza a{color:var(--verde);}
+.formulario .error{color:#FF8A8E;}
+.formulario :focus-visible{outline-color:var(--verde);}
+
+/* Sin barra de scroll visible: en computador ocupa espacio y descentra el contenido. */
+.pantalla::-webkit-scrollbar{display:none;}
+
+/* ============ Bienvenida ============ */
+/* Reparto vertical proporcional: el personaje toma la mayor parte del alto
+   y los espacios entre bloques crecen con la pantalla, con topes, para
+   que no queden huecos grandes ni en celulares bajos ni en los altos.
+   Pesos: arriba 3 · entre bloques 1 · abajo 1. */
+.pantalla--inicio{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+.espacio{display:block;flex:1 1 0;width:100%;}
+.espacio--arriba{flex-grow:3;min-height:20px;max-height:110px;margin-top:auto;}
+.espacio--medio{flex-grow:1;min-height:10px;max-height:30px;}
+.espacio--abajo{flex-grow:1;min-height:4px;max-height:64px;margin-bottom:auto;}
+/* En pantallas muy altas, lo que sobra se reparte arriba y abajo del
+   contenido (margin auto), sin mover la barra del logo. */
+.inicio-bloque{display:flex;flex-direction:column;align-items:center;width:100%;flex-shrink:0;}
+.titulo--saludo{margin:0;font-size:clamp(32px,9.5vw,40px);text-transform:uppercase;letter-spacing:0;overflow-wrap:anywhere;}
+.saludo-hola{font-weight:300;}
+.inicio-texto{margin:10px 0 0;text-align:center;font-size:clamp(14.5px,4vw,16px);line-height:1.35;color:#fff;}
+.inicio-texto strong{font-weight:600;}
+/* Escena: crece con el alto de la pantalla (entre 210 y 440px). */
+/* El tope de alto sigue la proporción del personaje (78% del ancho × 1,22),
+   así la imagen llena la escena y no deja aire arriba ni abajo. */
+.inicio-escena{position:relative;flex:7 1 0;min-height:210px;max-height:min(440px, calc((min(100vw, 460px) - 40px) * .95));width:100%;}
+.personaje--inicio{position:absolute;right:-4%;top:0;height:100%;width:auto;max-width:78%;object-fit:contain;object-position:right center;}
+.inicio-escena .isotipo-grande{position:absolute;right:10%;top:50%;transform:translateY(-50%);}
+/* Llamado: cápsula y textos alineados a la izquierda, a media altura del personaje. */
+.inicio-llamado{position:absolute;left:0;top:52%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:54%;}
+.inicio-etiqueta{padding:6px 12px;border-radius:999px;background:#E3E6EE;color:var(--azul-oscuro);font-weight:600;font-size:clamp(10px,2.85vw,12px);white-space:nowrap;}
+.inicio-descubre{margin:8px 0 0 2px;white-space:nowrap;font-size:clamp(9.5px,2.85vw,12px);line-height:1.3;color:#fff;}
+.inicio-destacado{margin:6px 0 0 2px;font-family:var(--f-titulo);font-weight:700;font-size:clamp(20px,6vw,26px);line-height:1;text-transform:uppercase;color:var(--verde);text-shadow:0 2px 10px rgba(0,10,50,.35);}
+.isotipo-grande{width:min(46vw,170px);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));}
+.nota{margin:0 0 12px;font-size:14px;color:#fff;}
+.nota strong{font-weight:600;}
+.btn--inicio{min-width:min(100%,260px);flex-shrink:0;}
+
+/* ============ Preguntas ============ */
+.pantalla--pregunta{padding-bottom:0;}
+.pantalla--pregunta{position:relative;}
+.preguntas-titulo{margin:clamp(22px,5vh,48px) 0 0;font-weight:700;font-size:15px;text-align:center;}
+.contador{margin:4px 0 10px;font-size:13px;font-weight:400;color:#fff;}
+.progreso{width:100%;max-width:272px;height:10px;border-radius:999px;background:var(--verde);overflow:hidden;flex-shrink:0;}
+.progreso-barra{height:100%;min-width:10px;border-radius:999px;background:#fff;transition:width .35s ease;}
+
+/* Tarjeta azul oscuro, igual en modo claro y oscuro. Las variables de
+   adentro son las de las opciones y el campo (fondo claro, letra oscura). */
+.tarjeta--pregunta{
+  position:relative;z-index:2;flex-shrink:0;
+  width:100%;max-width:340px;margin:clamp(20px,4vh,36px) 0 clamp(16px,3vh,24px);
+  padding:22px 18px 24px;background:var(--contenedor);color:#fff;box-shadow:none;text-align:center;
+  --opcion:#F3F5FA;--opcion-hover:#E6ECF8;--texto-tarjeta:var(--negro);--borde:#F3F5FA;
+}
+.pregunta-texto{margin:0;font-family:var(--f-texto);font-weight:400;font-size:15.5px;line-height:1.35;}
+.pregunta-texto strong{font-weight:700;}
+.pregunta-texto .linea{white-space:nowrap;}
+.tarjeta--compacta .pregunta-texto .linea{white-space:normal;}
+.pregunta-ayuda{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.75);}
+
+.opciones{width:100%;max-width:250px;margin:16px auto 0;display:flex;flex-direction:column;gap:10px;}
+.opcion{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:42px;
+  padding:8px 14px;border-radius:10px;text-align:left;
+  border:2px solid var(--verde);background:#fff;color:var(--azul-oscuro);
+  font-size:14.5px;font-weight:500;line-height:1.3;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.opcion:hover{background:#F2FBF5;}
+.opcion-marca{
+  flex-shrink:0;width:18px;height:18px;border-radius:50%;background:#D9D9D9;
+  display:flex;align-items:center;justify-content:center;transition:background .15s ease;
+}
+.opcion[aria-pressed="true"]{background:#E3F8EB;font-weight:700;box-shadow:0 0 0 2px var(--verde);}
+.opcion[aria-pressed="true"] .opcion-marca{background:var(--azul);}
+.opcion[aria-pressed="true"] .opcion-marca::after{
+  content:"";width:8px;height:4px;margin-top:-2px;
+  border-left:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:rotate(-45deg);
+}
+.campo--otro{margin-top:12px;text-align:left;}
+.tarjeta--pregunta .campo label{color:#fff;}
+.tarjeta--pregunta .campo input{background:#fff;border-color:#fff;color:var(--negro);}
+.tarjeta--pregunta .campo input:focus{border-color:var(--verde);}
+
+.numero{
+  display:flex;align-items:center;gap:10px;margin-top:18px;
+  padding:4px 16px;border-radius:12px;border:2.5px solid var(--verde);background:var(--opcion);
+}
+.numero:focus-within{background:#fff;}
+.numero input{
+  flex:1;min-width:0;padding:6px 0;border:none;background:transparent;color:var(--negro);
+  font-family:var(--f-titulo);font-weight:700;font-size:28px;
+}
+.numero input::placeholder{color:#B5B9C2;}
+.numero input:focus{outline:none;}
+.numero-prefijo{font-family:var(--f-titulo);font-weight:700;font-size:30px;color:var(--azul);}
+.numero-sufijo{font-size:14px;color:#7A7F8C;}
+.tarjeta--pregunta .error{margin-top:8px;color:#FF8A8E;}
+.tarjeta--pregunta .btn,.cuerpo-fuera .btn{margin-top:6px;}
+.tarjeta--pregunta .btn--bloque,.cuerpo-fuera .btn--bloque{width:auto;min-width:190px;min-height:44px;padding:10px 28px;}
+.tarjeta--pregunta .opciones + .error{margin-top:6px;}
+.tarjeta--pregunta :focus-visible{outline-color:var(--verde);}
+
+/* Escena "lado": tarjeta corta con la pregunta y el personaje sentado a la
+   derecha, encima; las opciones van debajo, sobre el fondo azul. */
+.pregunta-lado{position:relative;width:100%;max-width:340px;margin:clamp(52px,8vh,72px) 0 0;flex-shrink:0;
+  padding-bottom:clamp(100px,15vh,140px);}
+.tarjeta--compacta{margin:0;padding:20px 41% 20px 18px;border-radius:26px;text-align:center;}
+.tarjeta--compacta .pregunta-texto{font-size:15px;}
+.personaje--lado{position:absolute;right:-4%;top:-40px;height:clamp(180px,28vh,240px);width:auto;max-width:none;z-index:3;}
+.cuerpo-fuera{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.cuerpo-fuera .opciones{margin-top:0;}
+.cuerpo-fuera .error{color:#FF8A8E;margin-top:6px;}
+.cuerpo-fuera :focus-visible{outline-color:var(--verde);}
+
+/* Escena "esquina": personaje asomado abajo a la derecha, cortado por el
+   borde. Las opciones son angostas, así que no las tapa. En celulares
+   bajos se esconde para no tapar el botón. */
+.personaje--esquina{position:absolute;right:0;bottom:0;z-index:4;width:auto;height:240px;max-width:75%;object-fit:contain;object-position:right bottom;pointer-events:none;}
+.personaje--esquina-izquierda{right:auto;left:0;object-position:left bottom;}
+.pantalla--escena-esquina,.pantalla--escena-esquina-izquierda{padding-bottom:28px;}
+
+/* Vista "mosaico" (plataformas): la pregunta va sobre el fondo y las
+   opciones son cuadros con logo, 3 por fila, dentro de la tarjeta oscura. */
+.cuerpo-fuera--mosaico{margin-top:clamp(18px,3.5vh,30px);padding-bottom:20px;align-items:stretch;max-width:320px;}
+.cuerpo-fuera--mosaico .pregunta-texto{text-align:center;font-size:15px;}
+.cuerpo-fuera--mosaico .pregunta-ayuda{text-align:left;margin-top:2px;}
+.mosaico{margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+/* Cada fila de 3 opciones es un contenedor propio. */
+.opciones--mosaico{max-width:none;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  padding:10px 12px 12px;border-radius:14px;background:var(--contenedor);}
+.opcion--mosaico{flex-direction:column;gap:5px;padding:0;min-height:0;border:none;background:none;box-shadow:none;}
+.opcion--mosaico:hover{background:none;}
+.opcion--mosaico .opcion-marca{width:16px;height:16px;border-radius:50%;}
+.mosaico-cuadro{width:100%;aspect-ratio:1/1;max-width:76px;border-radius:12px;background:#fff;border:2.5px solid var(--verde);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px;text-align:center;transition:box-shadow .15s ease,background .15s ease;}
+.mosaico-logo{width:58%;height:52%;object-fit:contain;}
+.mosaico-logo--ancho{width:96%;}
+.mosaico-texto{font-size:7px;line-height:1.1;color:var(--azul-oscuro);font-weight:700;}
+.mosaico-nombre{font-size:12px;line-height:1.15;font-weight:700;color:var(--azul-oscuro);}
+.opcion--mosaico[aria-pressed="true"]{background:none;box-shadow:none;}
+.opcion--mosaico[aria-pressed="true"] .mosaico-cuadro{background:#E3F8EB;box-shadow:0 0 0 3px var(--verde);}
+.cuerpo-fuera--mosaico .campo--otro{margin-top:14px;}
+/* Caja "¿Cuál?": transparente sobre el azul, con borde fino. */
+.campo--otro label{color:#fff !important;font-size:15px;font-weight:400;}
+.campo--otro input{background:rgba(0,10,60,.18) !important;border:1px solid rgba(255,255,255,.22) !important;color:#fff !important;}
+.campo--otro input::placeholder{color:rgba(150,168,230,.38);}
+.campo--otro input:focus{border-color:var(--verde) !important;}
+.cuerpo-fuera--mosaico .btn{align-self:center;}
+
+/* Personaje: asoma por debajo de la tarjeta y se corta en el borde de
+   abajo. Si la pregunta es larga y no hay espacio, desaparece. */
+.pregunta-escena{position:relative;z-index:4;flex:1 1 0;min-height:170px;width:100%;margin-top:-40px;overflow:hidden;pointer-events:none;}
+/* Encima de la tarjeta (se monta un poco sobre su borde inferior, que es
+   relleno, sin tapar el botón) y siempre visible: mínimo 170px de alto. */
+.personaje--preguntas{position:absolute;left:0;top:0;width:100%;height:max(200px, 100%);max-width:none;object-fit:contain;object-position:center bottom;}
+/* Pegado al borde: la escena sale del relleno de la pantalla (20px). */
+.pregunta-escena--izquierda{margin-left:-20px;width:calc(100% + 20px);}
+.pregunta-escena--izquierda .personaje--preguntas{object-position:left bottom;}
+
+@keyframes entrar{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.anima-entrada{animation:entrar .32s ease both;}
+
+/* ============ Analizando ============ */
+.pantalla--analizando{justify-content:center;gap:24px;text-align:center;}
+.isotipo-gira{width:120px;height:auto;animation:girar 1.6s ease-in-out infinite;}
+@keyframes girar{50%{transform:rotate(180deg) scale(.92);}100%{transform:rotate(360deg);}}
+.personaje--analizando{max-height:min(34vh,260px);}
+.analizando-texto{margin:0;font-family:var(--f-titulo);font-weight:600;font-size:18px;line-height:1.4;max-width:280px;}
+.analizando-barra{width:200px;height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;}
+.analizando-barra span{display:block;height:100%;width:0;background:var(--verde);border-radius:999px;animation:llenar 1.9s ease-in-out forwards;}
+@keyframes llenar{to{width:100%;}}
+
+/* ============ Resultado ============ */
+.pantalla--resultado{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));}
+.barra--centrada{justify-content:center;}
+.resultado-hero{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 0 26px;}
+/* text-wrap:balance reparte las líneas parejas, sin palabras sueltas. */
+.resultado-intro{margin:0;font-size:17px;font-weight:400;max-width:310px;line-height:1.35;text-wrap:balance;overflow-wrap:anywhere;}
+.resultado-intro strong{font-weight:700;}
+/* Cifra y "al mes" en la misma línea; si la cifra es muy larga, "al mes"
+   baja centrado. */
+.resultado-cifra{
+  margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 10px;
+  font-family:var(--f-titulo);font-weight:800;
+  font-size:clamp(42px,13.5vw,58px);line-height:1.05;color:var(--verde);letter-spacing:-.02em;
+}
+.resultado-cifra{width:100%;}
+.resultado-cifra--midiendo{flex-wrap:nowrap;overflow:hidden;}
+.resultado-periodo{font-weight:700;font-size:clamp(18px,5.4vw,22px);letter-spacing:0;color:#fff;white-space:nowrap;}
+.resultado-anual{margin:12px 0 0;max-width:300px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.85);text-wrap:balance;}
+.resultado-anual strong{color:#fff;font-weight:700;}
+.personaje--resultado{max-height:200px;margin-top:18px;}
+
+/* Contenedor azul oscuro sin sombra (igual en modo claro y oscuro). */
+.tarjeta--resultado{
+  padding:24px 20px;background:var(--contenedor);color:#fff;box-shadow:none;
+  --texto-suave:rgba(255,255,255,.72);--texto-tarjeta:#fff;--borde:rgba(255,255,255,.12);--opcion:rgba(255,255,255,.07);
+}
+.subtitulo{margin:0;font-family:var(--f-titulo);font-weight:700;font-size:18px;line-height:1.3;text-wrap:balance;}
+.calculo{margin:14px 0 0;}
+.calculo div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--borde);font-size:14px;}
+.calculo dt{color:var(--texto-suave);}
+.calculo dd{margin:0;font-weight:600;text-align:right;white-space:nowrap;}
+.calculo-total{border-bottom:none !important;padding-top:14px !important;}
+.calculo-total dt{color:#fff;font-weight:700;}
+.calculo-total dd{font-family:var(--f-titulo);font-weight:800;font-size:18px;color:var(--verde);}
+.calculo-nota{margin:6px 0 0;padding:12px 14px;border-radius:12px;background:var(--opcion);font-size:12.5px;line-height:1.5;color:var(--texto-suave);}
+
+.subtitulo--fuga,.subtitulo--control{margin-top:28px;}
+.lista{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.lista li{position:relative;padding:12px 14px 12px 44px;border-radius:14px;font-size:14px;line-height:1.5;}
+.lista li::before{
+  content:"";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;
+  background-repeat:no-repeat;background-position:center;background-size:12px 12px;
+}
+.lista--fuga li{background:rgba(229,72,77,.14);}
+.lista--fuga li::before{
+  background-color:var(--rojo);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2.5v4.2M6 9.2v.1' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.lista--control li{background:rgba(143,226,175,.12);}
+.lista--control li::before{
+  background-color:var(--verde-oscuro);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.8 6.2l2.1 2.1 4.3-4.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.solucion{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding:18px;border-radius:18px;background:var(--azul);color:#fff;}
+.solucion-iso{width:44px;height:44px;flex-shrink:0;}
+.solucion p{margin:8px 0 0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.92);}
+.solucion strong{color:var(--verde);}
+
+.cta{margin-top:24px;text-align:center;}
+.cta-titulo{margin:0;font-family:var(--f-titulo);font-weight:700;font-size:22px;}
+.cta p{margin:8px 0 16px;font-size:14px;line-height:1.5;color:var(--texto-suave);}
+
+@media (prefers-reduced-motion: reduce){
+  .anima-entrada,.isotipo-gira,.analizando-barra span{animation:none;}
+  .analizando-barra span{width:100%;}
+  .progreso-barra,.btn,.opcion{transition:none;}
+}
+@media (max-height:640px){
+  .titulo--datos{font-size:24px;margin:16px 0;}
+}
